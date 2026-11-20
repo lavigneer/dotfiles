@@ -331,11 +331,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794973753,
-        "narHash": "sha256-EX9niMySwbyILwuU2iZQps5gO0FcjXaGyrTEKZpd21s=",
+        "lastModified": 1794983145,
+        "narHash": "sha256-VS8VPD8h5vejuetKxki6Zl3M0J27vydPuuvMO3eeKFU=",
         "ref": "refs/heads/main",
-        "rev": "6e5fb104f12247a0d133fb03b48eeb56c6febf1d",
-        "revCount": 288,
+        "rev": "3c013c8b429b53070f27dc21f070677cedf07ed0",
+        "revCount": 322,
         "type": "git",
         "url": "ssh://git@github.com/lavigneer/sheltie"
       },

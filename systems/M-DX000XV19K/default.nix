@@ -48,6 +48,10 @@
       ../../darwin/modules/programs/pinentry.nix
     ];
 
+    # Reviews sidebar: only PRs round-robin assigned to me by name, not every
+    # request to a team I'm on.
+    herdrDesktop.reviews.reviewSearch = "is:pr is:open archived:false user-review-requested:@me";
+
     # macOS-specific tools and utilities
     home.packages = with pkgs; [ ];
 

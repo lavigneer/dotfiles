@@ -119,6 +119,7 @@ let
       inherit (cfg.tickets) jql transitions resolution;
     };
     inherit (cfg.tickets) githubOwners worktreeDir;
+    inherit (cfg.reviews) reviewSearch;
     repoRules =
       lib.mapAttrsToList (component: repo: { inherit component repo; }) cfg.tickets.components
       ++ lib.mapAttrsToList (project: repo: { inherit project repo; }) cfg.tickets.projects;
@@ -173,6 +174,17 @@ let
 
 in
 {
+  options.herdrDesktop.reviews.reviewSearch = lib.mkOption {
+    type = lib.types.str;
+    default = "is:pr is:open archived:false review-requested:@me";
+    example = "is:pr is:open archived:false user-review-requested:@me";
+    description = ''
+      GitHub search that finds the Reviews sidebar's PRs. The default includes
+      requests to teams you're on; `user-review-requested:@me` shows only PRs
+      that ask you by name (e.g. through a team's round-robin assignment).
+    '';
+  };
+
   options.herdrDesktop.tickets = {
     tracker = lib.mkOption {
       type = lib.types.enum [

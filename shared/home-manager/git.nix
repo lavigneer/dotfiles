@@ -17,6 +17,9 @@
       };
       init.defaultBranch = "main";
       core.editor = "nvim";
+      # Auto-maintenance: fetch/commit trigger cheap background incremental
+      # repack in any clone; no per-repo registration needed.
+      maintenance.strategy = "incremental";
       pull.rebase = true;
       push.autoSetupRemote = true;
       # diff.tool = "difftastic";
