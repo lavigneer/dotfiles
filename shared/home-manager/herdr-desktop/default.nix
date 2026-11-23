@@ -96,6 +96,11 @@ let
   defaultKeys = lib.importJSON "${herdr-desktop.src}/defaults/keys.json";
   keys = lib.recursiveUpdate defaultKeys {
     global = tuiKeys;
+    # herdr-app defaults only bind the Linux-style ctrl-shift-c/v; add macOS Cmd.
+    terminal = {
+      "cmd-c" = "terminal.copy";
+      "cmd-v" = "terminal.paste";
+    };
     "layout:work" = sheltieKeys."layout:work";
     "layout:review" = sheltieKeys."layout:review";
   };
