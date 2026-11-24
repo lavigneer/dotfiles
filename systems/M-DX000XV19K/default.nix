@@ -38,6 +38,7 @@
       ../../shared/home-manager/zed.nix
       ../../shared/home-manager/docker.nix
       ../../shared/home-manager/discord.nix
+      ../../shared/home-manager/keymapp.nix
       ../../shared/home-manager/browser.nix
       ../../shared/home-manager/claude.nix
       ../../shared/home-manager/fireconnect.nix

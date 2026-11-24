@@ -34,6 +34,7 @@
       ../../shared/home-manager/docker.nix
       ../../shared/home-manager/thunderbird.nix
       ../../shared/home-manager/discord.nix
+      ../../shared/home-manager/keymapp.nix
       ../../shared/home-manager/browser.nix
       ../../shared/home-manager/claude.nix
       ../../linux/modules/programs/desktop-apps.nix
