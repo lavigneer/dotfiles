@@ -82,10 +82,14 @@ if (Test-Path $profileSource) {
 # Herdr desktop app (herdr-app). Its home is ~/.config/herdr-app on Windows too.
 $herdrInstalled = (Get-Command herdr-app -ErrorAction SilentlyContinue) -or
     (Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\herdr-app\herdr-app.exe'))
-if (-not $herdrInstalled) {
-    Write-Host 'Herdr is not installed. Install it first, from PowerShell:'
-    Write-Host '  irm https://releases.herdr.dev/app/install.ps1 | iex'
-    Write-Host '(read the script first, per the Herdr docs). The config below is copied anyway.'
+if (-not $herdrInstalled -and -not $SkipPackages) {
+    # Download the installer to a file first, so it can be read before it runs.
+    $herdrScript = Join-Path ([IO.Path]::GetTempPath()) 'herdr-install.ps1'
+    Invoke-WebRequest -Uri 'https://releases.herdr.dev/app/install.ps1' -OutFile $herdrScript -UseBasicParsing
+    Write-Host "Running Herdr's installer (saved at $herdrScript)"
+    & $herdrScript
+} elseif (-not $herdrInstalled) {
+    Write-Host 'Herdr is not installed. Re-run without -SkipPackages to install it.'
 }
 
 $herdrHome = Join-Path $env:USERPROFILE '.config\herdr-app'
