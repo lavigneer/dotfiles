@@ -1,15 +1,15 @@
 # Windows
 
 Windows-side configuration. Nix can't manage Windows, so this folder uses
-plain files and [winget configure](https://learn.microsoft.com/windows/package-manager/winget/configure).
+plain files and `winget install`.
 
 ## Layout
 
 ```
 windows/
-├── bootstrap.ps1                 # Installs packages and copies configs into place
-├── winget/configuration.winget   # Packages to install
+├── bootstrap.ps1                 # Installs packages (winget) and copies configs into place
 ├── glazewm/config.yaml           # GlazeWM (i3-style tiling), mirrors linux/modules/window-managers/i3.nix
+├── herdr-app/                    # Herdr desktop app settings, keys and theme
 └── powershell/profile.ps1        # PowerShell profile
 ```
 

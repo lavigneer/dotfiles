@@ -39,8 +39,25 @@ function Copy-WithBackup {
     Write-Host "Copied $Source -> $Destination"
 }
 
+# winget package IDs (check with `winget search --exact --id <id>` if one stops resolving).
+# Raycast is not here: it was installed from the Microsoft Store.
+$packages = @(
+    @{ Id = 'Microsoft.WindowsTerminal'; Note = 'Windows Terminal (replacement for ghostty)' }
+    @{ Id = 'Microsoft.PowerToys';       Note = 'PowerToys (window management helpers)' }
+    @{ Id = 'glzr-io.glazewm';           Note = 'GlazeWM tiling window manager (i3-style)' }
+    @{ Id = 'Git.Git';                   Note = 'Git, used by the dotfiles repo' }
+)
+
 if (-not $SkipPackages) {
-    winget configure -f (Join-Path $repoWindows 'winget\configuration.winget') --accept-configuration-agreements
+    foreach ($pkg in $packages) {
+        Write-Host "Installing $($pkg.Id): $($pkg.Note)"
+        winget install --id $pkg.Id --exact --source winget --accept-package-agreements --accept-source-agreements --silent
+        # winget exits non-zero when the package is already installed and up to date.
+        # Only treat failures other than that as errors by checking the package list.
+        if ($LASTEXITCODE -ne 0 -and -not (winget list --id $pkg.Id --exact --source winget 2>$null | Select-String -SimpleMatch $pkg.Id)) {
+            throw "winget failed to install $($pkg.Id) (exit $LASTEXITCODE)"
+        }
+    }
 }
 
 # GlazeWM reads its config from %USERPROFILE%\.glzr\glazewm\config.yaml
