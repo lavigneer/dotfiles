@@ -9,6 +9,10 @@
 }:
 
 {
+  imports = [
+    ./modules/system/file-limits.nix
+  ];
+
   # macOS platform system defaults (can be overridden by machine-specific configs)
 
   # Default user configuration for macOS systems
