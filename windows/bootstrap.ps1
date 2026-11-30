@@ -49,15 +49,17 @@ Copy-WithBackup `
     -Destination (Join-Path $env:USERPROFILE '.glzr\glazewm\config.yaml')
 
 # PowerShell 7 and Windows PowerShell 5.1 use different profile folders.
-# Copy the same profile to both.
+# Copy the same profile to both. Documents is often redirected (for example to
+# OneDrive), so ask Windows for its real location instead of assuming %USERPROFILE%\Documents.
 $profileSource = Join-Path $repoWindows 'powershell\profile.ps1'
+$documents = [Environment]::GetFolderPath('MyDocuments')
 if (Test-Path $profileSource) {
     Copy-WithBackup `
         -Source $profileSource `
-        -Destination (Join-Path $env:USERPROFILE 'Documents\PowerShell\Microsoft.PowerShell_profile.ps1')
+        -Destination (Join-Path $documents 'PowerShell\Microsoft.PowerShell_profile.ps1')
     Copy-WithBackup `
         -Source $profileSource `
-        -Destination (Join-Path $env:USERPROFILE 'Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1')
+        -Destination (Join-Path $documents 'WindowsPowerShell\Microsoft.PowerShell_profile.ps1')
 }
 
 Write-Host 'Done. Press Alt+Shift+R in GlazeWM to reload its config.'
