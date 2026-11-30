@@ -1,0 +1,225 @@
+# GlazeWM config modeled on the NixOS i3 setup in lavigneer/dotfiles
+# (linux/modules/window-managers/i3.nix + tiling-common.nix).
+# Modifier is Win (Mod4 in i3). Previous config is kept in config.yaml.bak.
+
+general:
+  startup_commands: []
+  shutdown_commands: []
+  config_reload_commands: []
+
+  # i3: followMouse = false
+  focus_follows_cursor: false
+
+  # i3: no automatic back-and-forth on workspace refocus
+  toggle_workspace_on_refocus: false
+
+  cursor_jump:
+    # i3: mouseWarping = false
+    enabled: false
+    trigger: 'monitor_focus'
+
+  hide_method: 'cloak'
+
+  show_all_in_taskbar: false
+
+gaps:
+  # i3 has no gaps by default
+  scale_with_dpi: true
+  inner_gap: '0px'
+  outer_gap:
+    top: '0px'
+    right: '0px'
+    bottom: '0px'
+    left: '0px'
+
+window_effects:
+  # Colors approximate Stylix's kanagawa base16 scheme used on NixOS
+  focused_window:
+    border:
+      enabled: true
+      color: '#7E9CD8'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: 'square'
+    transparency:
+      enabled: false
+      opacity: '95%'
+
+  other_windows:
+    border:
+      enabled: true
+      color: '#54546D'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: 'square'
+    transparency:
+      enabled: false
+      opacity: '0%'
+
+window_behavior:
+  initial_state: 'tiling'
+  state_defaults:
+    floating:
+      centered: true
+      shown_on_top: false
+    fullscreen:
+      maximized: false
+      shown_on_top: false
+
+workspaces:
+  - name: '1'
+  - name: '2'
+  - name: '3'
+  - name: '4'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+  - name: '10'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      # Ignores picture-in-picture windows for browsers.
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+
+      # Ignore rules for various 3rd-party apps.
+      - window_process: { equals: 'PowerToys' }
+        window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+      - window_title: { equals: 'Command Palette' }
+        window_class: { equals: 'WinUIDesktopWin32WindowClass' }
+      - window_process: { equals: 'PowerToys' }
+        window_title: { regex: '.*? - Peek' }
+      - window_process: { equals: 'Lively' }
+        window_class: { regex: 'HwndWrapper' }
+      - window_process: { equals: 'EXCEL' }
+        window_class: { not_regex: 'XLMAIN' }
+      - window_process: { equals: 'WINWORD' }
+        window_class: { not_regex: 'OpusApp' }
+      - window_process: { equals: 'POWERPNT' }
+        window_class: { not_regex: 'PPTFrameClass' }
+
+binding_modes:
+  # i3 resize mode: $mod+r, arrows resize, Return/Escape exit
+  - name: 'resize'
+    keybindings:
+      - commands: ['resize --width -2%']
+        bindings: ['left']
+      - commands: ['resize --width +2%']
+        bindings: ['right']
+      - commands: ['resize --height -2%']
+        bindings: ['up']
+      - commands: ['resize --height +2%']
+        bindings: ['down']
+      - commands: ['wm-disable-binding-mode --name resize']
+        bindings: ['escape', 'enter', 'win+r']
+
+keybindings:
+  # Focus (i3: $mod+arrows)
+  - commands: ['focus --direction left']
+    bindings: ['win+left']
+  - commands: ['focus --direction right']
+    bindings: ['win+right']
+  - commands: ['focus --direction up']
+    bindings: ['win+up']
+  - commands: ['focus --direction down']
+    bindings: ['win+down']
+
+  # Move focused window (i3: $mod+Shift+arrows)
+  - commands: ['move --direction left']
+    bindings: ['win+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['win+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['win+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['win+shift+down']
+
+  # Resize mode (i3: $mod+r)
+  - commands: ['wm-enable-binding-mode --name resize']
+    bindings: ['win+r']
+
+  # Split direction (i3: $mod+h / $mod+v). GlazeWM only toggles direction.
+  - commands: ['toggle-tiling-direction']
+    bindings: ['win+shift+v']
+
+  # Fullscreen (i3: $mod+f)
+  - commands: ['toggle-fullscreen']
+    bindings: ['win+f']
+
+  # Floating toggle (i3: $mod+Shift+space) and focus cycle (i3: $mod+space)
+  - commands: ['toggle-floating']
+    bindings: ['win+shift+space']
+  - commands: ['wm-cycle-focus']
+    bindings: ['win+space']
+
+  # Kill focused window (i3: $mod+Shift+q)
+  - commands: ['close']
+    bindings: ['win+shift+q']
+
+  # Reload config (i3: $mod+Shift+c)
+  - commands: ['wm-reload-config']
+    bindings: ['win+shift+c']
+
+  # Terminal (i3: $mod+Return). Use Windows Terminal; change to 'shell-exec cmd' if preferred.
+  - commands: ['shell-exec wt']
+    bindings: ['win+enter']
+
+  # Workspaces (i3: $mod+1..0 and $mod+Shift+1..0)
+  - commands: ['focus --workspace 1']
+    bindings: ['win+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['win+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['win+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['win+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['win+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['win+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['win+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['win+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['win+9']
+  - commands: ['focus --workspace 10']
+    bindings: ['win+0']
+
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    bindings: ['win+shift+1']
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    bindings: ['win+shift+2']
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    bindings: ['win+shift+3']
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    bindings: ['win+shift+4']
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    bindings: ['win+shift+5']
+  - commands: ['move --workspace 6', 'focus --workspace 6']
+    bindings: ['win+shift+6']
+  - commands: ['move --workspace 7', 'focus --workspace 7']
+    bindings: ['win+shift+7']
+  - commands: ['move --workspace 8', 'focus --workspace 8']
+    bindings: ['win+shift+8']
+  - commands: ['move --workspace 9', 'focus --workspace 9']
+    bindings: ['win+shift+9']
+  - commands: ['move --workspace 10', 'focus --workspace 10']
+    bindings: ['win+shift+0']
+
+  # Move the workspace to another monitor (no direct i3 default; kept from previous config)
+  - commands: ['move-workspace --direction left']
+    bindings: ['win+ctrl+left']
+  - commands: ['move-workspace --direction right']
+    bindings: ['win+ctrl+right']
+  - commands: ['move-workspace --direction up']
+    bindings: ['win+ctrl+up']
+  - commands: ['move-workspace --direction down']
+    bindings: ['win+ctrl+down']
