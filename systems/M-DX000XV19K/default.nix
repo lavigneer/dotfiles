@@ -17,6 +17,7 @@
     ../../shared/system/shell.nix
     ../../shared/system/stylix.nix
     ../../darwin/modules/window-managers/aerospace.nix
+    ../../darwin/modules/programs/orca.nix
   ];
 
   windowManagers.aerospace.enable = true;
