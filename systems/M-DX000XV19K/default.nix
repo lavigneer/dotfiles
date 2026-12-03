@@ -34,7 +34,6 @@
       ../../shared/home-manager/zsh.nix
       ../../shared/home-manager/nixvim
       ../../shared/home-manager/terminals.nix
-      ../../shared/home-manager/herdr-desktop
       ../../shared/home-manager/zed.nix
       ../../shared/home-manager/docker.nix
       ../../shared/home-manager/discord.nix
@@ -48,9 +47,8 @@
       ../../darwin/modules/programs/pinentry.nix
     ];
 
-    # Reviews sidebar: only PRs round-robin assigned to me by name, not every
-    # request to a team I'm on.
-    herdrDesktop.reviews.reviewSearch = "is:pr is:open archived:false user-review-requested:@me";
+    # No herdr-desktop or sheltie skills on this machine.
+    claude.sheltieSkills.enable = false;
 
     # macOS-specific tools and utilities
     home.packages = with pkgs; [ ];

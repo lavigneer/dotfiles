@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   inputs,
@@ -20,9 +21,20 @@ let
   ) (builtins.readDir skillsDir);
 in
 {
-  home.packages = with pkgs; [
-    claude-code
-  ];
+  options.claude.sheltieSkills.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = ''
+      Install the sheltie agent skills (/draft-pr, /address-comments, /fix-ci,
+      /resolve-conflicts). Machines without herdr-desktop can turn this off.
+    '';
+  };
 
-  home.file = skills;
+  config = {
+    home.packages = with pkgs; [
+      claude-code
+    ];
+
+    home.file = lib.mkIf config.claude.sheltieSkills.enable skills;
+  };
 }
